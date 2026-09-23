@@ -23,6 +23,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+      - name: Generate project version data
+        run: python3 scripts/generate-versions.py
+      - name: Generate texture catalog
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/generate-textures.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site

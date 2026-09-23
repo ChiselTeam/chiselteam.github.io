@@ -16,7 +16,7 @@
       <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Chisel<span>Team</span></a>
       <button class="mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation">Menu</button>
       <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation">
-        <a href="../../">Home</a><a href="../../projects/">Projects</a><a href="./" aria-current="page">Player docs</a><a href="../modpacks/">Modpack docs</a><a href="../developers/">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a>
+        <a href="../../">Home</a><a href="../../projects/">Projects</a><a href="../../textures/">Textures</a><a href="./" aria-current="page">Player docs</a><a href="../modpacks/">Modpack docs</a><a href="../developers/">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -40,42 +40,47 @@
       <header>
         <p class="eyebrow">Documentation / Players</p>
         <h1>Build more. Repeat less.</h1>
-        <p class="doc-lede">Everything you need to turn a familiar block into a complete building palette—and use Chisel's construction tools without guesswork.</p>
-        <div class="doc-meta"><span class="badge accent">Chisel 26.1.2.18</span><span class="badge">Minecraft 26.1.2</span><span class="badge">NeoForge</span></div>
+        <p class="doc-lede">Get started with Chisel, find a look you like, and get to know the tools that make building easier.</p>
+        <div class="doc-meta"><span class="badge accent" data-version-key="chisel" data-version-prefix="Chisel ">Chisel 26.1.2.18</span><span class="badge" data-version-key="minecraft" data-version-prefix="Minecraft ">Minecraft 26.1.2</span><span class="badge">NeoForge</span></div>
       </header>
 
       <section class="doc-section" id="install">
         <h2>Install Chisel</h2>
         <ol class="steps">
-          <li><strong>Install NeoForge for Minecraft 26.1.2.</strong> Chisel is built for NeoForge and does not run on Fabric or Quilt.</li>
-          <li><strong>Add Chisel and CTM to the mods folder.</strong> CTM is a required library and must match the Minecraft version used by Chisel.</li>
-          <li><strong>Launch the game.</strong> Confirm both mods appear in the loaded-mod list before opening a world.</li>
+          <li><strong>Install NeoForge for Minecraft <span data-version-key="minecraft">26.1.2</span>.</strong> Chisel is built for NeoForge and does not run on Fabric or Quilt.</li>
+          <li><strong>Add Chisel and CTM to the mods folder.</strong> Chisel needs CTM to run, so make sure both are for the same Minecraft version.</li>
+          <li><strong>Launch the game.</strong> Check that both mods show up in the mod list before opening a world.</li>
         </ol>
         <div class="callout warning"><strong>Match the versions exactly.</strong> A file marked “latest” may target a different Minecraft release. When reporting an issue, include the exact Chisel, CTM, NeoForge, and Minecraft versions.</div>
       </section>
 
       <section class="doc-section" id="first-chisel">
-        <h2>Your first chisel</h2>
+        <h2>Crafting your first chisel</h2>
         <p>Craft an iron, diamond, or obsidian chisel and use it to open the Chisel menu. Place a supported block in the input slot, browse every variant in its family, and choose the pattern you want.</p>
+        <img src="../../assets/img/iron-chisel-recipe.png" alt="iron chisel recipe">
         <div class="doc-cards">
-          <div class="doc-card"><h3>Preview first</h3><p>Selecting a variant updates the preview. The input is converted only when you confirm the operation.</p></div>
-          <div class="doc-card"><h3>Search the family</h3><p>Use the search field to find a variant by name or description when a family has a large catalog.</p></div>
-          <div class="doc-card"><h3>Work in stacks</h3><p>Use the menu's bulk interaction to process matching blocks from your inventory when you are building at scale.</p></div>
-          <div class="doc-card"><h3>Keep the material</h3><p>Variants within a family convert between one another; Chisel changes appearance, not the underlying material tier.</p></div>
+          <div class="doc-card"><h3>Preview first</h3><p>When you place a block into the input slot you are greeted with a preview of what things will look like, choose between a multiple variations to see what you can build with it. Don't worry the chisel will only take damage once you make your final decision.</p></div>
+          <div class="doc-card"><h3>Can't find it?</h3><p>Use the search field to find a exactly what you're looking for!</p></div>
+          <div class="doc-card"><h3>Bulk Chiseling</h3><p>Hold shift and convert your entire inventory at once! No need to do one at a time, unless you want to of course.</p></div>
+          <div class="doc-card"><h3>Change your mind?</h3><p>All you're doing is changing how it looks, if you want to change it back you can just chisel it again!</p></div>
         </div>
       </section>
 
       <section class="doc-section" id="modes">
         <h2>Chisel modes</h2>
-        <p>In-world modes change the shape of the selection affected when chiseling placed blocks. Hold the configured mode-selection key, scroll to the mode you want, and release the key to select it. The world outline previews affected blocks before you act.</p>
+        <p>In-world modes change the shape of the selection affected when chiseling placed blocks. Hold the configured mode-selection key (default shift), scroll to the mode you want, and release the key to select it. The world outline previews affected blocks before you act.</p>
+        <p>You can change blocks to a specific variant by placing it inside the chisel.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Mode</th><th>Best for</th></tr></thead>
           <tbody>
-            <tr><td><code>Single</code></td><td>Changing one block with precise control.</td></tr>
-            <tr><td><code>Row</code></td><td>Horizontal strips, trim, and long accents.</td></tr>
-            <tr><td><code>Column</code></td><td>Pillars and vertical architectural details.</td></tr>
-            <tr><td><code>Panel</code></td><td>Larger flat surfaces such as walls and floors.</td></tr>
-            <tr><td><code>Shapeless</code></td><td>Connected groups when a rectangular selection is not useful.</td></tr>
+            <tr><td><code>Single</code></td><td>The bread and butter, See a block change a block</td></tr>
+            <tr><td><code>Row</code></td><td>Chisel 3 blocks in a horizontal line</td></tr>
+            <tr><td><code>Column</code></td><td>Chisel 3 blocks in a vertical line</td></tr>
+            <tr><td><code>Panel</code></td><td>Chisel a 3x3 square of blocks.</td></tr>
+            <tr><td><code>Shapeless</code></td><td>Chisel up to 512 blocks in a 10 block radius.<br> Will chisel all blocks if in the same family.</td></tr>
+            <tr><td><code>Shapeless Exact</code></td><td>Chisel up to 512 blocks in a 10 block radius.<br> Will only chisel blocks that are the same as what you hit</td></tr>
+            <tr><td><code>Shapeless Flat</code></td><td>Chisel up to 256 blocks in a 10 block radius on a flat plane.<br> Will chisel all blocks if in the same family.</td></tr>
+            <tr><td><code>Shapeless Flat Exact</code></td><td>Connected groups when a rectangular selection is not useful.<br> Will only chisel blocks that are the same as what you hit</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -83,23 +88,29 @@
       <section class="doc-section" id="tools">
         <h2>Tools beyond the chisel</h2>
         <h3>Auto Chisel</h3>
-        <p>Automates one conversion at a time. Supply input blocks, a template block from the same family, and a valid chisel. Finished blocks move into the output area, and item pipes can insert input and extract output.</p>
+        <p>Need a million stone bricks? Maybe you want a ton of glass? Doing stuff by hand takes forever so let the Auto Chisel do it for you while you focus on the part thats actually fun, building!</p>
+        <div class="doc-cards">
+          <div class="doc-card"><h3>Speed Upgrade</h3><p>Stacks up to 64, Will double the speed for each one you have. I promise you don't need more than like 5.</p></div>
+          <div class="doc-card"><h3>Reversion Upgrade</h3><p>Disables the template slot. Will revert any blocks in the input area to the the base block for the family.</p></div>
+          <div class="doc-card"><h3>Automation Upgrade</h3><p>Allows for automating the Auto Chisel with any type of I/O. (Pipes, Hopper, AE System, etc.)</p></div>
+          <div class="doc-card"><h3>Stack Upgrade</h3><p>Will convert an entire stack of blocks at once!</p></div>
+        </div>
         <h3>Builder's Guide</h3>
-        <p>Projects construction guides for shapes such as cubes, cylinders, and domes. Use it to establish the outline, then fill the visible positions with your chosen blocks.</p>
+        <p>Projects construction guides for shapes such as cubes, cylinders, and domes. Use it to establish the outline, then fill the visible positions with your chosen blocks. Right click to fill a ghost block with your desired block, Will only replace air.</p>
         <h3>Measuring Tape</h3>
-        <p>Measures distances between blocks and displays the result in the world—useful for centering builds and keeping repeated sections consistent.</p>
+        <p>Check the distance between blocks right in your world. Handy when you want to center a build or keep sections evenly spaced.</p>
         <h3>Offset Tool</h3>
-        <p>Shifts the pattern used by supported vertical connected textures. The in-world indicator shows the direction of the next adjustment.</p>
+        <p>Ever find that your massive fan just doesn't quite sit right? Use the Offset Tool to shift the texture to align it with the rest of your build.</p>
       </section>
 
       <section class="doc-section" id="troubleshooting">
         <h2>Troubleshooting</h2>
-        <h3>A block does not appear in the Chisel menu</h3>
-        <p>The block may not belong to a registered variant family. In a modpack, the author can add compatible blocks through Chisel's family tags.</p>
+        <h3>A block isn't showing up in the Chisel menu</h3>
+        <p>The block might not be part of a Chisel family. If you're playing a modpack, its author can add compatible blocks using Chisel's family tags.</p>
         <h3>Connected textures are missing</h3>
-        <p>Confirm CTM is installed, that Chisel and CTM target the same Minecraft release, and that connected textures are not being overridden by an incompatible resource pack.</p>
+        <p>Check that CTM is installed and both mods are for the same Minecraft version. Try turning off resource packs, too, in case one is overriding the connected textures.</p>
         <h3>The game crashed</h3>
-        <p>Open an issue and include exact version numbers, the complete crash report or latest log, and an image when the problem is visual. Reproduce the issue without unrelated resource packs when possible.</p>
+        <p>Open an issue with your exact mod versions and the full crash report or latest log. A screenshot helps with visual problems. If you can, try reproducing the problem with unrelated resource packs turned off.</p>
         <div class="button-row"><a class="button" href="https://github.com/ChiselTeam/Chisel-3/issues">Report a Chisel issue ↗</a></div>
       </section>
       <nav class="next-doc" aria-label="Next documentation"><span></span><a href="../modpacks/">Next: Modpack author guide →</a></nav>

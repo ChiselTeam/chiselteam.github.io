@@ -1,6 +1,6 @@
 # ChiselTeam website
 
-Static organization website and documentation for Chisel and CTM. The published files live in `dist/`; there is no package manager or build step.
+Static organization website and documentation for Chisel and CTM. The published files live in `dist/`; there is no package manager or frontend build step. Deployment uses Python 3 to generate version data.
 
 ## Preview locally
 
@@ -17,7 +17,7 @@ Then open `http://localhost:8080`.
 1. Create or use the `ChiselTeam.github.io` repository.
 2. Put these files on its `main` branch.
 3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-4. Push to `main`. The included workflow publishes `dist/`.
+4. Push to `main`. The included workflow fetches project versions, writes `dist/assets/data/versions.json`, and publishes `dist/`.
 
 For a project repository instead of `ChiselTeam.github.io`, the relative links and assets will continue to work beneath the repository path.
 
@@ -29,10 +29,6 @@ For a project repository instead of `ChiselTeam.github.io`, the relative links a
 - `dist/docs/modpacks/` — pack configuration and family tags
 - `dist/docs/developers/` — Chisel API and contribution guidance
 - `dist/docs/ctm/` — CTM models and datagen reference
-
-## Updating versions
-
-Version badges are intentionally plain HTML so updates are visible in review. Search for the old Chisel, CTM, Minecraft, and NeoForge versions across `dist/` when preparing a release.
 
 ## Assets
 

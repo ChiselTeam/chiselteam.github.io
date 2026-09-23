@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="Browse Chisel blocks and preview their connected textures and layers.">
+  <title>Block gallery — ChiselTeam</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171c22'/%3E%3Cpath d='M8 23 22 9l2 2L10 25z' fill='%23f3b33d'/%3E%3Cpath d='m20 7 5 5 2-2-5-5z' fill='%239aa5af'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/textures.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Chisel<span>Team</span></a>
+    <button class="mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+    <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation"><a href="../">Home</a><a href="../projects/">Projects</a><a href="./" aria-current="page">Textures</a><a href="../docs/players/">Player docs</a><a href="../docs/modpacks/">Modpack docs</a><a href="../docs/developers/">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a></nav>
+  </div></header>
+  <main id="main" class="container texture-browser">
+    <header class="texture-heading">
+      <p class="eyebrow">ChiselTeam / Block gallery</p>
+      <h1>Find your next look.</h1>
+      <p>Find a block you like, then open it to try different shapes and see how its textures connect.</p>
+    </header>
+    <noscript><p>This gallery needs JavaScript to load textures. You can also browse the <a href="https://github.com/ChiselTeam/Chisel-3/tree/master/src/main/resources/assets/chisel/textures">Chisel texture folder on GitHub</a>.</p></noscript>
+    <form class="texture-filters" role="search" onsubmit="return false">
+      <label>Search blocks<input id="texture-search" type="search" placeholder="Try marble, glass, or voidstone" autocomplete="off"></label>
+      <label>Project<select id="texture-project"><option value="">All projects</option></select></label>
+      <label>Family<select id="texture-folder"><option value="">All families</option></select></label>
+    </form>
+    <div class="texture-results-bar"><p id="texture-status" role="status">Loading blocks…</p><button class="button" id="texture-reset" type="button">Clear filters</button></div>
+    <div id="texture-grid" class="texture-grid" aria-label="Blocks"></div>
+    <nav class="texture-paging" aria-label="Block pages"><button id="texture-previous" class="button" type="button" disabled>← Previous</button><span id="texture-page"></span><button id="texture-next" class="button" type="button" disabled>Next →</button></nav>
+    <p class="texture-credit">Textures come from <a href="https://github.com/ChiselTeam/Chisel-3">Chisel</a> and <a href="https://github.com/ChiselTeam/CTM">CTM</a> and remain under their respective licenses. The gallery lists base cube blocks; texture atlases and background layers are part of each block’s preview.</p>
+    <dialog id="texture-dialog" aria-labelledby="texture-title">
+      <div class="texture-dialog-top"><h2 id="texture-title"></h2><button id="texture-close" class="button" type="button" aria-label="Close preview">Close ✕</button></div>
+      <p id="texture-detail" class="texture-block-id"></p>
+      <div class="texture-mode-switch" aria-label="Preview mode">
+        <button id="texture-tab-block" class="button" type="button" aria-pressed="true" aria-controls="texture-block-pane">3D block</button>
+        <button id="texture-tab-flat" class="button" type="button" aria-pressed="false" aria-controls="texture-flat-pane">Flat texture</button>
+      </div>
+      <section id="texture-block-pane" aria-label="3D block preview">
+        <div class="block-stage"><canvas id="texture-block" width="720" height="480" tabindex="0" role="img" aria-label="3D block preview. Drag or use arrow keys to rotate."></canvas></div>
+        <div class="texture-preview-controls">
+          <label>Shape<select id="texture-shape"><option value="single">Single block</option><option value="row">Row</option><option value="column">Column</option><option value="wall">3 × 3 wall</option><option value="ring">Ring</option><option value="corner">Corner</option></select></label>
+          <button id="texture-zoom-out" class="button" type="button" aria-label="Zoom out">−</button>
+          <button id="texture-zoom-in" class="button" type="button" aria-label="Zoom in">+</button>
+          <button id="texture-camera-front" class="button" type="button">Front</button>
+          <button id="texture-camera-reset" class="button" type="button">Reset view</button>
+        </div>
+        <p class="texture-controls-hint">Drag to rotate · Scroll to zoom · Arrow keys work too</p>
+      </section>
+      <section id="texture-flat-pane" aria-label="Flat texture preview" hidden>
+        <div class="texture-stage"><canvas id="texture-preview" width="384" height="384" role="img" aria-label="Composited block texture"></canvas></div>
+        <label>View<select id="texture-view"><option value="single">Single texture</option><option value="tiled">Tiled 3 × 3</option></select></label>
+      </section>
+      <p id="texture-block-status" role="status">Loading block…</p>
+      <div class="texture-preview-controls texture-footer-controls">
+        <button id="texture-play" class="button" type="button" disabled>Play animation</button>
+        <a id="texture-source" class="button" target="_blank" rel="noopener">Block source ↗</a>
+        <a id="texture-original" class="button" target="_blank" rel="noopener">Texture file ↗</a>
+      </div>
+    </dialog>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-year></span> ChiselTeam.</span><div class="footer-links"><a href="https://github.com/ChiselTeam">GitHub</a><a href="../docs/developers/#contributing">Contribute</a></div></div></footer>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/texture-animation.js"></script>
+  <script src="../assets/js/block-scene.js"></script>
+  <script src="../assets/js/block-preview.js"></script>
+  <script src="../assets/js/textures.js"></script>
+</body>
+</html>

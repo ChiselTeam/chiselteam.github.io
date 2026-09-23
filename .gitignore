@@ -1,1 +1,8 @@
 /.idea/
+/dist/assets/data/versions.json
+/dist/assets/data/textures.json
+
+# Local machine metadata and Python caches
+.DS_Store
+__pycache__/
+*.py[cod]

@@ -38,3 +38,34 @@ document.querySelectorAll(".code-wrap").forEach(wrapper => {
 document.querySelectorAll("[data-year]").forEach(node => {
     node.textContent = String(new Date().getFullYear());
 });
+
+const versionNodes = document.querySelectorAll("[data-version-key]");
+
+if (versionNodes.length > 0) {
+    const script = document.currentScript;
+    const versionsUrl = new URL("../data/versions.json", script.src);
+
+    fetch(versionsUrl)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Unable to load ${versionsUrl}`);
+            }
+
+            return response.json();
+        })
+        .then(versions => {
+            versionNodes.forEach(node => {
+                const key = node.dataset.versionKey;
+                const prefix = node.dataset.versionPrefix || "";
+                const suffix = node.dataset.versionSuffix || "";
+                const version = versions[key];
+
+                if (typeof version === "string" && version.trim()) {
+                    node.textContent = `${prefix}${version}${suffix}`;
+                }
+            });
+        })
+        .catch(error => {
+            console.warn("Unable to load generated project versions.", error);
+        });
+}

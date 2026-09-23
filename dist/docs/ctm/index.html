@@ -14,7 +14,7 @@
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Chisel<span>Team</span></a>
     <button class="mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation">Menu</button>
-    <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation"><a href="../../">Home</a><a href="../../projects/">Projects</a><a href="../players/">Player docs</a><a href="../modpacks/">Modpack docs</a><a href="../developers/">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a></nav>
+    <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation"><a href="../../">Home</a><a href="../../projects/">Projects</a><a href="../../textures/">Textures</a><a href="../players/">Player docs</a><a href="../modpacks/">Modpack docs</a><a href="../developers/">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a></nav>
   </div></header>
   <main id="main" class="docs-shell">
     <aside class="docs-sidebar" aria-label="Documentation navigation">
@@ -27,8 +27,8 @@
       <header>
         <p class="eyebrow">Documentation / CTM</p>
         <h1>Connected textures, defined.</h1>
-        <p class="doc-lede">CTM is a NeoForge-native model library for seamless surfaces, directional joins, multiblock artwork, anti-repeat textures, edges, layers, emissivity, and conditional overlays.</p>
-        <div class="doc-meta"><span class="badge accent">CTM 26.1.2.8</span><span class="badge">JSON models</span><span class="badge">Fluent datagen</span></div>
+        <p class="doc-lede">CTM helps you add connected textures to your NeoForge mod. Start with seamless surfaces, then try larger patterns, layers, glowing textures, or overlays that appear under specific conditions.</p>
+        <div class="doc-meta"><span class="badge accent" data-version-key="ctm" data-version-prefix="CTM ">CTM 26.1.2.8</span><span class="badge">JSON models</span><span class="badge">Fluent datagen</span></div>
       </header>
 
       <section class="doc-section" id="minimal">
@@ -43,7 +43,7 @@
     "kind": "standard"
   }
 }</code></pre></div>
-        <p>The referenced block model supplies texture slots and ordinary model properties. You may override or provide slots directly with a <code>texture_slots</code> object.</p>
+        <p>The referenced block model supplies texture slots and ordinary model properties. You can also add or override slots directly with a <code>texture_slots</code> object.</p>
       </section>
 
       <section class="doc-section" id="kinds">
@@ -81,7 +81,7 @@
 
       <section class="doc-section" id="connections">
         <h2>Control what connects</h2>
-        <p>Without an explicit predicate, a CTM model connects to the same block. Use <code>connects_to</code> to accept other blocks or a specific block state.</p>
+        <p>By default, a CTM model connects to the same block. Use <code>connects_to</code> to accept other blocks or a specific block state.</p>
         <div class="code-wrap"><span class="code-label">JSON fragment</span><pre><code>"connects_to": [
   { "id": "examplemod:connected_block" },
   {
@@ -89,7 +89,7 @@
     "state": { "id": "axis", "value": "y" }
   }
 ]</code></pre></div>
-        <p>The list uses OR behavior. Restrict participation to selected faces with names such as <code>north</code> and <code>south</code>, or use <code>["all"]</code>.</p>
+        <p>A match with any entry in the list allows a connection. To limit connections to certain faces, use names such as <code>north</code> and <code>south</code>, or use <code>["all"]</code>.</p>
       </section>
 
       <section class="doc-section" id="datagen">
@@ -141,7 +141,7 @@ blockModels.blockStateOutput.accept(
     }
   ]
 }</code></pre></div>
-        <div class="callout"><strong>Avoid coplanar artifacts.</strong> Use transparency in upper textures and enable <code>water_offset</code> on the upper layer when overlapping quads would otherwise z-fight.</div>
+        <div class="callout"><strong>Keep overlapping layers from flickering.</strong> Use transparency in upper textures and enable <code>water_offset</code> on the upper layer when overlapping quads would otherwise z-fight.</div>
         <div class="button-row"><a class="button" href="https://github.com/ChiselTeam/CTM/blob/main/docs/MODELS.md">Full model specification ↗</a><a class="button" href="https://github.com/ChiselTeam/CTM/blob/main/docs/DATAGEN.md">Full datagen guide ↗</a></div>
       </section>
       <nav class="next-doc" aria-label="Previous documentation"><a href="../developers/">← Developer guide</a><span></span></nav>

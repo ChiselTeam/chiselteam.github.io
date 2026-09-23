@@ -14,7 +14,7 @@
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Chisel<span>Team</span></a>
     <button class="mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation">Menu</button>
-    <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation"><a href="../../">Home</a><a href="../../projects/">Projects</a><a href="../players/">Player docs</a><a href="../modpacks/">Modpack docs</a><a href="./" aria-current="page">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a></nav>
+    <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation"><a href="../../">Home</a><a href="../../projects/">Projects</a><a href="../../textures/">Textures</a><a href="../players/">Player docs</a><a href="../modpacks/">Modpack docs</a><a href="./" aria-current="page">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a></nav>
   </div></header>
   <main id="main" class="docs-shell">
     <aside class="docs-sidebar" aria-label="Documentation navigation">
@@ -28,14 +28,14 @@
         <p class="eyebrow">Documentation / Developers</p>
         <h1>Build on ChiselTeam.</h1>
         <p class="doc-lede">Add your blocks to Chisel's conversion system, query families at runtime, or use CTM as a standalone connected-texture library.</p>
-        <div class="doc-meta"><span class="badge accent">Java 25</span><span class="badge">NeoForge 26.1.2</span><span class="badge">GPL-3.0</span></div>
+        <div class="doc-meta"><span class="badge accent">Java 25</span><span class="badge" data-version-key="neoforge" data-version-prefix="NeoForge ">NeoForge 26.1.2.106</span><span class="badge">GPL-3.0</span></div>
       </header>
 
       <section class="doc-section" id="choose-api">
-        <h2>Choose the right integration</h2>
+        <h2>Choose where to start</h2>
         <div class="doc-cards">
-          <div class="doc-card"><h3>One existing family</h3><p>Use a <a href="../modpacks/#family-tags">block tag</a>. No Java integration is needed.</p></div>
-          <div class="doc-card"><h3>A new family</h3><p>Register addon-owned blocks with the experimental Chisel family API.</p></div>
+          <div class="doc-card"><h3>One existing family</h3><p>Use a <a href="../modpacks/#family-tags">block tag</a>. You don't need any Java code for this.</p></div>
+          <div class="doc-card"><h3>A new family</h3><p>Register your addon's blocks with the experimental Chisel family API.</p></div>
           <div class="doc-card"><h3>Runtime inspection</h3><p>Use the stable read-only <code>ChiselAPI</code> lookup methods.</p></div>
           <div class="doc-card"><h3>Connected textures only</h3><p>Depend directly on CTM and use its JSON or datagen model system.</p></div>
         </div>
@@ -43,7 +43,7 @@
 
       <section class="doc-section" id="query">
         <h2>Query Chisel families</h2>
-        <p>The stable, read-only facade returns the family containing a block or all families available under a registry view.</p>
+        <p>Use the stable, read-only API to find the family a block belongs to, or get all families available through a registry view.</p>
         <div class="code-wrap"><span class="code-label">Java</span><pre><code>Optional&lt;VariantFamily&gt; family = ChiselAPI.getFamily(block, registryAccess);
 Collection&lt;VariantFamily&gt; families = ChiselAPI.getFamilies(registryAccess);</code></pre></div>
         <p>Pass the active <code>RegistryAccess</code>. Family membership may include datapack-provided tag entries, so do not replace this lookup with a static map captured before data loading completes.</p>
@@ -66,7 +66,7 @@ ChiselAPI.registerFamily(
                 .variant(MARBLE)
                 .variant(MARBLE_BRICKS, ChiselModelHandlers.CONNECTED)
 );</code></pre></div>
-        <p>You can assign a logical name, select a model handler, hide a selectable variant, or associate a block tag through <code>ChiselFamilyBuilder</code>.</p>
+        <p>You can set a logical name, choose a model handler, hide a selectable variant, or link a block tag with <code>ChiselFamilyBuilder</code>.</p>
         <div class="callout warning"><strong>The registration API is experimental.</strong> Code under <code>api.family.registration</code> may change. The runtime lookup facade and core family/model types are the supported read-only surface.</div>
       </section>
 
@@ -94,7 +94,7 @@ dependencies {
       </section>
 
       <section class="doc-section" id="api-boundaries">
-        <h2>Know the ownership boundaries</h2>
+        <h2>What your addon handles</h2>
         <ul>
           <li>Your addon owns its blocks and registry entries.</li>
           <li>Your addon owns its blockstates, models, textures, loot tables, recipes, and translations.</li>
@@ -106,10 +106,10 @@ dependencies {
 
       <section class="doc-section" id="contributing">
         <h2>Contributing</h2>
-        <p>Bug fixes, translations, documentation, and well-scoped features are welcome. Open a discussion issue before starting a large change, and send Chisel pull requests to the <code>dev</code> branch rather than <code>master</code>.</p>
+        <p>We welcome bug fixes, translations, docs, and focused features. If you're planning a bigger change, open an issue to talk it through first. Send Chisel pull requests to the <code>dev</code> branch rather than <code>master</code>.</p>
         <ul>
           <li>Keep changes focused; do not submit formatting-only pull requests.</li>
-          <li>Explain the user-facing problem and how you tested the solution.</li>
+          <li>Tell us what problem your change fixes and how you tested it.</li>
           <li>For rendering fixes, include before-and-after images and the model JSON used to reproduce the issue.</li>
           <li>Follow the existing Java style and avoid depending on internal APIs.</li>
         </ul>

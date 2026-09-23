@@ -14,7 +14,7 @@
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Chisel<span>Team</span></a>
     <button class="mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation">Menu</button>
-    <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation"><a href="../../">Home</a><a href="../../projects/">Projects</a><a href="../players/">Player docs</a><a href="./" aria-current="page">Modpack docs</a><a href="../developers/">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a></nav>
+    <nav class="top-nav" id="primary-navigation" data-navigation aria-label="Primary navigation"><a href="../../">Home</a><a href="../../projects/">Projects</a><a href="../../textures/">Textures</a><a href="../players/">Player docs</a><a href="./" aria-current="page">Modpack docs</a><a href="../developers/">Developer docs</a><a class="github-link" href="https://github.com/ChiselTeam">GitHub ↗</a></nav>
   </div></header>
   <main id="main" class="docs-shell">
     <aside class="docs-sidebar" aria-label="Documentation navigation">
@@ -26,30 +26,30 @@
       <div class="crumbs"><a href="../../">Home</a><span>/</span><span>Modpack author guide</span></div>
       <header>
         <p class="eyebrow">Documentation / Modpacks</p>
-        <h1>Make Chisel belong in your pack.</h1>
-        <p class="doc-lede">Keep versions aligned, connect outside blocks to Chisel families, and tune the experience without maintaining a custom fork.</p>
+        <h1>Make Chisel fit your pack.</h1>
+        <p class="doc-lede">Get the right versions, add blocks from other mods to Chisel families, and adjust a few settings to suit your pack.</p>
         <div class="doc-meta"><span class="badge accent">Data-pack friendly</span><span class="badge">Server configurable</span><span class="badge">NeoForge</span></div>
       </header>
 
       <section class="doc-section" id="dependencies">
         <h2>Dependencies and versions</h2>
-        <p>Chisel requires CTM. Package both files and make sure all three version lines—Minecraft, Chisel, and CTM—belong to the same release family.</p>
+        <p>Chisel needs CTM, so include both in your pack and choose versions that work with your Minecraft release.</p>
         <div class="table-wrap"><table><thead><tr><th>Component</th><th>Current project baseline</th><th>Role</th></tr></thead><tbody>
-          <tr><td>Chisel</td><td><code>26.1.2.18</code></td><td>Blocks, tools, recipes, menus, and family logic</td></tr>
-          <tr><td>CTM</td><td><code>26.1.2.8</code></td><td>Required connected-texture rendering library</td></tr>
-          <tr><td>NeoForge</td><td><code>26.1.2.106+</code></td><td>Mod loader and platform APIs</td></tr>
+          <tr><td>Chisel</td><td><code data-version-key="chisel">26.1.2.18</code></td><td>Blocks, tools, recipes, menus, and family logic</td></tr>
+          <tr><td>CTM</td><td><code data-version-key="ctm">26.1.2.8</code></td><td>Required connected-texture rendering library</td></tr>
+          <tr><td>NeoForge</td><td><code data-version-key="neoforgeMinimum">26.1.2.106+</code></td><td>Mod loader and platform APIs</td></tr>
         </tbody></table></div>
-        <div class="callout"><strong>Pack clients and servers consistently.</strong> Chisel belongs on both sides. Test a dedicated server separately from an integrated single-player world before releasing the pack.</div>
+        <div class="callout"><strong>Install Chisel on both sides.</strong> Include it on the client and server. Before releasing your pack, test it on a dedicated server as well as in single-player.</div>
       </section>
 
       <section class="doc-section" id="family-tags">
         <h2>Add blocks to a variant family</h2>
         <p>Every Chisel family has a common block tag, typically <code>c:chisel/&lt;family_name&gt;</code>. A datapack can add blocks from Minecraft or another mod to that family, allowing conversion in both directions.</p>
         <ol class="steps">
-          <li>Identify the family name, such as <code>aluminum</code>.</li>
+          <li>Find the family name, such as <code>aluminum</code>.</li>
           <li>Create <code>data/c/tags/block/chisel/aluminum.json</code> in your datapack or KubeJS data resources.</li>
           <li>Add the external block IDs under <code>values</code>.</li>
-          <li>Reload and confirm every block has an item form and behaves sensibly when converted.</li>
+          <li>Reload, then check that each block has an item form and converts as expected.</li>
         </ol>
         <div class="code-wrap"><span class="code-label">data/c/tags/block/chisel/aluminum.json</span><pre><code>{
   "replace": false,
@@ -58,7 +58,7 @@
     "examplemod:aluminum_block"
   ]
 }</code></pre></div>
-        <div class="callout warning"><strong>Do not replace the family tag.</strong> Keep <code>"replace": false</code> unless you intentionally want to discard every entry provided by Chisel and other datapacks.</div>
+        <div class="callout warning"><strong>Keep the existing family entries.</strong> Keep <code>"replace": false</code> unless you want to remove all the entries from Chisel and other datapacks.</div>
       </section>
 
       <section class="doc-section" id="configuration">
@@ -72,9 +72,9 @@ obsidian_chisel_durability = 10048</code></pre></div>
       </section>
 
       <section class="doc-section" id="compatibility">
-        <h2>Compatibility strategy</h2>
+        <h2>Getting everything working together</h2>
         <ul>
-          <li><strong>Prefer tags for simple family membership.</strong> This is the smallest and most maintainable integration point.</li>
+          <li><strong>Prefer tags for simple family membership.</strong> They're the simplest way to add a block to an existing family.</li>
           <li><strong>Let the owning mod provide resources.</strong> Chisel does not generate models, textures, loot tables, or translations inside another mod's namespace.</li>
           <li><strong>Test connected textures with resource packs.</strong> Model overrides can change or remove the texture slots CTM expects.</li>
           <li><strong>Check recipes with JEI.</strong> Chisel exposes its conversions through JEI when that integration is present.</li>
@@ -90,7 +90,7 @@ obsidian_chisel_durability = 10048</code></pre></div>
           <li>Join a dedicated server and open both Chisel and Auto Chisel menus.</li>
           <li>Verify custom family-tag blocks convert in both directions.</li>
           <li>Place connected glass and at least one multiblock texture across a chunk boundary.</li>
-          <li>Confirm chisel durability matches the intended pack balance.</li>
+          <li>Check that chisel durability feels right for your pack.</li>
           <li>Keep the full log and exported mod list for issue reports.</li>
         </ul>
       </section>
