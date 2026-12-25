@@ -1,6 +1,6 @@
 # ChiselTeam website
 
-Static organization website and documentation for Chisel and CTM. The published files live in `dist/`; there is no package manager or frontend build step. Deployment uses Python 3 to generate published release data, static HTML fallbacks, and the texture catalog. The site is refreshed daily by GitHub Actions.
+Static organization website and documentation for Chisel and CTM. The published files live in `dist/`; there is no package manager or frontend build step. Deployment uses Python 3 to generate published release data, static HTML fallbacks, and the texture catalog. GitHub Actions refreshes the site on pushes to main and manual deployments.
 
 ## Preview locally
 
