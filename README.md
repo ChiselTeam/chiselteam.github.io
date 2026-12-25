@@ -1,6 +1,6 @@
 # ChiselTeam website
 
-Static organization website and documentation for Chisel and CTM. The published files live in `dist/`; there is no package manager or frontend build step. Deployment uses Python 3 to generate version data.
+Static organization website and documentation for Chisel and CTM. The published files live in `dist/`; there is no package manager or frontend build step. Deployment uses Python 3 to generate published release data, static HTML fallbacks, and the texture catalog. The site is refreshed daily by GitHub Actions.
 
 ## Preview locally
 
@@ -17,7 +17,7 @@ Then open `http://localhost:8080`.
 1. Create or use the `ChiselTeam.github.io` repository.
 2. Put these files on its `main` branch.
 3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-4. Push to `main`. The included workflow fetches project versions, writes `dist/assets/data/versions.json`, and publishes `dist/`.
+4. Push to `main`. The included workflow selects listed NeoForge releases from Modrinth for each supported Minecraft version, writes `dist/assets/data/versions.json`, refreshes matching HTML fallback text, generates the texture catalog from the 26.1.2 source branches, and publishes `dist/`. The developer loader badge is a build pin, not a tested minimum.
 
 For a project repository instead of `ChiselTeam.github.io`, the relative links and assets will continue to work beneath the repository path.
 

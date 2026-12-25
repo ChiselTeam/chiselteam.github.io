@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-PROJECTS = (("Chisel", "Chisel-3", "master"), ("CTM", "CTM", "main"))
+PROJECTS = (("Chisel", "Chisel-3", "26.1.2"), ("CTM", "CTM", "26.1.2"))
 DIRECTIONS = ("down", "up", "north", "south", "west", "east")
 
 

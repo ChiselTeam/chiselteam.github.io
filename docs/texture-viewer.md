@@ -11,7 +11,7 @@ python3 -m http.server 8080 --directory dist
 
 Open `http://localhost:8080/textures/`. Catalog generation needs network access. Set `GITHUB_TOKEN` if you need a higher GitHub API rate limit; the Pages workflow supplies its own token.
 
-Deployment reads Chisel's `master` branch and CTM's `main` branch. It downloads source archives, resolves blockstates and inherited models, and generates one gallery entry per base cube block. Background images, connected-texture atlases, item sprites, and other texture files are not separate gallery entries. CTM currently supplies no base blocks of its own.
+Deployment reads the `26.1.2` branches of Chisel and CTM. It downloads source archives, resolves blockstates and inherited models, and generates one gallery entry per base cube block. Background images, connected-texture atlases, item sprites, and other texture files are not separate gallery entries. CTM currently supplies no base blocks of its own.
 
 The catalog includes model and animation metadata. Image URLs use fixed commit revisions and load from GitHub as needed. The generated catalog is ignored by Git and rebuilt on deployment. The textures retain their existing licenses.
 
