@@ -81,12 +81,12 @@
 
       <section class="doc-section" id="connections">
         <h2>Control what connects</h2>
-        <p>By default, a CTM model connects to the same block. Use <code>connects_to</code> to accept other blocks or a specific block state.</p>
+        <p>By default, a CTM model connects to the same block. An explicit <code>connects_to</code> list replaces that default. Include the block itself if you want to preserve same-block connections, and add other blocks or specific block states as alternatives.</p>
         <div class="code-wrap"><span class="code-label">JSON fragment</span><pre><code>"connects_to": [
   { "id": "examplemod:connected_block" },
   {
     "id": "minecraft:oak_log",
-    "state": { "id": "axis", "value": "y" }
+    "state": { "axis": "y" }
   }
 ]</code></pre></div>
         <p>A match with any entry in the list allows a connection. To limit connections to certain faces, use names such as <code>north</code> and <code>south</code>, or use <code>["all"]</code>.</p>

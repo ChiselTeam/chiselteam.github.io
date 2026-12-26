@@ -28,7 +28,7 @@
         <p class="eyebrow">Documentation / Developers</p>
         <h1>Build on ChiselTeam.</h1>
         <p class="doc-lede">Add your blocks to Chisel's conversion system, query families at runtime, or use CTM as a standalone connected-texture library.</p>
-        <div class="doc-meta"><span class="badge accent">Java 25</span><span class="badge" data-version-key="neoforge" data-version-prefix="NeoForge build ">NeoForge build 26.1.2.122</span><span class="badge">GPL-3.0</span></div>
+        <div class="doc-meta"><span class="badge accent">Java 25 (26.1.2 / 26.2 / 26.3)</span><span class="badge">Java 21 (1.21.1)</span><span class="badge" data-version-key="neoforge" data-version-prefix="NeoForge build ">NeoForge build 26.1.2.122</span><span class="badge">GPL-3.0</span></div>
         <p class="doc-meta">The NeoForge build badge is the 26.1.2 development branch pin, not a minimum supported loader version.</p>
       </header>
 
@@ -67,6 +67,7 @@ ChiselAPI.registerFamily(
                 .variant(MARBLE)
                 .variant(MARBLE_BRICKS, ChiselModelHandlers.CONNECTED)
 );</code></pre></div>
+        <p>The example targets Minecraft 26.1.2, 26.2 and 26.3. For Minecraft 1.21.1, use a Java 21 toolchain and replace <code>Identifier.fromNamespaceAndPath(...)</code> with <code>ResourceLocation.fromNamespaceAndPath(...)</code> (import <code>net.minecraft.resources.ResourceLocation</code>).</p>
         <p>You can set a logical name, choose a model handler, hide a selectable variant, or link a block tag with <code>ChiselFamilyBuilder</code>.</p>
         <div class="callout warning"><strong>The registration API is experimental.</strong> Code under <code>api.family.registration</code> may change. The runtime lookup facade and core family/model types are the supported read-only surface.</div>
       </section>
