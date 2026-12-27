@@ -33,7 +33,7 @@
 
       <section class="doc-section" id="minimal">
         <h2>Minimal blockstate model</h2>
-        <p>Put the custom model definition directly at the root of the blockstate JSON. CTM uses NeoForge's <code>neoforge:definition_type</code>; it is not a vanilla <code>loader</code> field.</p>
+        <p>Put the custom model definition directly at the root of the blockstate JSON. CTM uses NeoForge's <code>neoforge:definition_type</code>; it is not a vanilla <code>loader</code> field. Minecraft 1.21.1 instead uses a loader in the block model JSON; see the <a href="https://github.com/ChiselTeam/CTM/blob/1.21.1/docs/MODELS.md">1.21.1 model format guide</a>.</p>
         <div class="code-wrap"><span class="code-label">assets/examplemod/blockstates/connected_block.json</span><pre><code>{
   "neoforge:definition_type": "ctm:connected_texture_model",
   "model_location": "examplemod:block/connected_block",
@@ -55,7 +55,7 @@
           <tr><td><code>ctmh</code> / <code>ctmv</code></td><td>Horizontal or vertical directional CTM</td><td>Directional overlay slot</td></tr>
           <tr><td><code>edges</code></td><td>Quadrant edge connections with obscured-face support</td><td><code>overlay_connected</code></td></tr>
           <tr><td><code>edges_full</code></td><td>Selects a 4×4 atlas cell and stretches it over the face</td><td><code>overlay_connected</code></td></tr>
-          <tr><td><code>multiblock_2x2</code> / <code>3x3</code> / <code>4x4</code></td><td>Fixed repeating multiblock artwork</td><td>Matching multiblock slot</td></tr>
+          <tr><td><code>multiblock_2x2</code> / <code>multiblock_3x3</code> / <code>multiblock_4x4</code></td><td>Fixed repeating multiblock artwork</td><td>Matching multiblock slot</td></tr>
           <tr><td><code>v4</code> / <code>v9</code> / <code>v16</code></td><td>Deterministic provider-based multiblock</td><td>2×2, 3×3, or 4×4 slot</td></tr>
           <tr><td><code>r4</code> / <code>r9</code> / <code>r16</code></td><td>Random per-position selection</td><td>2×2, 3×3, or 4×4 slot</td></tr>
           <tr><td><code>ar</code></td><td>Deterministic anti-repeat selection</td><td><code>overlay_2x2</code></td></tr>

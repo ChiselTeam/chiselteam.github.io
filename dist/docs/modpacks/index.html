@@ -51,13 +51,12 @@
         <ol class="steps">
           <li>Find the family name, such as <code>aluminum</code>.</li>
           <li>Create <code>data/c/tags/block/chisel/aluminum.json</code> in your datapack or KubeJS data resources.</li>
-          <li>Add the external block IDs under <code>values</code>.</li>
+          <li>Add the external block IDs under <code>values</code>. Replace <code>examplemod:aluminum_block</code> below with a real block that does not already belong to another Chisel family.</li>
           <li>Reload, then check that each block has an item form and converts as expected.</li>
         </ol>
         <div class="code-wrap"><span class="code-label">data/c/tags/block/chisel/aluminum.json</span><pre><code>{
   "replace": false,
   "values": [
-    "minecraft:iron_block",
     "examplemod:aluminum_block"
   ]
 }</code></pre></div>
