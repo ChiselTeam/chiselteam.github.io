@@ -48,27 +48,30 @@
 
       <section class="doc-section" id="kinds">
         <h2>Supported model kinds</h2>
-        <div class="table-wrap"><table><thead><tr><th>Kind</th><th>Behavior</th><th>Main connected slot</th></tr></thead><tbody>
-          <tr><td><code>standard</code></td><td>Classic four-quadrant CTM</td><td><code>overlay_connected</code></td></tr>
-          <tr><td><code>tbs</code></td><td>Distinct top, bottom, and side connections</td><td>Face-specific connected slots</td></tr>
-          <tr><td><code>bookshelf</code></td><td>Horizontal bookshelf joins on horizontal faces</td><td><code>overlay_horizontal</code></td></tr>
-          <tr><td><code>ctmh</code> / <code>ctmv</code></td><td>Horizontal or vertical directional CTM</td><td>Directional overlay slot</td></tr>
-          <tr><td><code>edges</code></td><td>Quadrant edge connections with obscured-face support</td><td><code>overlay_connected</code></td></tr>
-          <tr><td><code>edges_full</code></td><td>Selects a 4×4 atlas cell and stretches it over the face</td><td><code>overlay_connected</code></td></tr>
-          <tr><td><code>multiblock_2x2</code> / <code>multiblock_3x3</code> / <code>multiblock_4x4</code></td><td>Fixed repeating multiblock artwork</td><td>Matching multiblock slot</td></tr>
-          <tr><td><code>v4</code> / <code>v9</code> / <code>v16</code></td><td>Deterministic provider-based multiblock</td><td>2×2, 3×3, or 4×4 slot</td></tr>
-          <tr><td><code>r4</code> / <code>r9</code> / <code>r16</code></td><td>Random per-position selection</td><td>2×2, 3×3, or 4×4 slot</td></tr>
-          <tr><td><code>ar</code></td><td>Deterministic anti-repeat selection</td><td><code>overlay_2x2</code></td></tr>
+        <div class="table-wrap"><table><thead><tr><th>Kind</th><th>Behavior</th><th>Connection texture slots (26.1.2)</th></tr></thead><tbody>
+          <tr><td><code>standard</code></td><td>Classic four-quadrant CTM</td><td>Five <code>standard_*</code> states</td></tr>
+          <tr><td><code>tbs</code></td><td>Distinct top, bottom, and side connections</td><td>Five states each for <code>standard_top_*</code>, <code>standard_bottom_*</code>, <code>standard_side_*</code></td></tr>
+          <tr><td><code>bookshelf</code></td><td>Horizontal bookshelf joins on horizontal faces</td><td>Four <code>horizontal_*</code> states</td></tr>
+          <tr><td><code>ctmh</code> / <code>ctmv</code></td><td>Horizontal or vertical directional CTM</td><td>Four <code>horizontal_*</code> or <code>vertical_*</code> states</td></tr>
+          <tr><td><code>edges</code></td><td>Quadrant edge connections with obscured-face support</td><td><code>standard_*</code> states and <code>overlay_obscured</code></td></tr>
+          <tr><td><code>edges_full</code></td><td>Selects an edge pattern for the whole face</td><td>16 <code>edges_*</code> states</td></tr>
+          <tr><td><code>multiblock_2x2</code> / <code>multiblock_3x3</code> / <code>multiblock_4x4</code></td><td>Fixed repeating multiblock artwork</td><td>Matching <code>multiblock_2x2_*</code>, <code>multiblock_3x3_*</code>, or <code>multiblock_4x4_*</code> cells</td></tr>
+          <tr><td><code>v4</code> / <code>v9</code> / <code>v16</code></td><td>Deterministic provider-based multiblock</td><td>Matching multiblock cell set</td></tr>
+          <tr><td><code>r4</code> / <code>r9</code> / <code>r16</code></td><td>Random per-position selection</td><td>Matching multiblock cell set</td></tr>
+          <tr><td><code>ar</code></td><td>Deterministic anti-repeat selection</td><td><code>ar_1</code> through <code>ar_4</code></td></tr>
         </tbody></table></div>
       </section>
 
       <section class="doc-section" id="textures">
         <h2>Texture slots and material controls</h2>
-        <div class="code-wrap"><span class="code-label">JSON fragment</span><pre><code>"texture_slots": {
-  "base_texture": "examplemod:block/base",
-  "overlay_texture": "examplemod:block/unconnected",
-  "overlay_connected": "examplemod:block/connected",
-  "particle": "examplemod:block/base"
+        <div class="code-wrap"><span class="code-label">Standard CTM JSON fragment</span><pre><code>"texture_slots": {
+  "base_texture": "examplemod:block/connected_block",
+  "standard_none": "examplemod:block/connected_block_ctm_none",
+  "standard_cornerless": "examplemod:block/connected_block_ctm_cornerless",
+  "standard_vertical": "examplemod:block/connected_block_ctm_vertical",
+  "standard_horizontal": "examplemod:block/connected_block_ctm_horizontal",
+  "standard_corner": "examplemod:block/connected_block_ctm_corner",
+  "particle": "examplemod:block/connected_block"
 },
 "base_tint_index": -1,
 "base_emissivity": 0,
@@ -76,7 +79,8 @@
 "emissivity": 0,
 "shade": true,
 "eldritch": false</code></pre></div>
-        <p>Common slots include <code>base_texture</code>, <code>overlay_texture</code>, <code>overlay_connected</code>, face-specific TBS slots, <code>overlay_horizontal</code>, <code>overlay_vertical</code>, <code>overlay_2x2</code>, <code>overlay_3x3</code>, <code>overlay_4x4</code>, and <code>particle</code>. Custom overlay rules may refer to additional named materials.</p>
+        <p>For Standard CTM, supply a base, particle, and all five named state textures. The identifiers point to texture files under <code>assets/examplemod/textures/</code> without the <code>.png</code> extension. Other model kinds use their own state slots; see the table above. Custom overlay rules may refer to additional named materials.</p>
+        <p>Legacy sheets: CTM 26.1.2 still accepts older sheet inputs such as <code>overlay_texture</code> and <code>overlay_connected</code> for compatibility, but the modern Standard datagen template requires the five standalone slots. Older sheet fields and Java constants are version-specific; do not substitute them into the modern example.</p>
       </section>
 
       <section class="doc-section" id="connections">
@@ -94,16 +98,17 @@
 
       <section class="doc-section" id="datagen">
         <h2>Generate a standard CTM model</h2>
-        <p><code>CTMModelTemplates</code> writes the supporting block model and <code>CTMBlockStateGenerator</code> writes the custom blockstate root.</p>
+        <p><code>CTMModelTemplates</code> writes the supporting block model and <code>CTMBlockStateGenerator</code> writes the custom blockstate root. This NeoForge 26.1.2 example belongs in your block-model datagen method, with <code>block</code> and <code>blockModels</code> supplied by your generator. Provide the six texture files referenced below (the particle uses the base).</p>
         <div class="code-wrap"><span class="code-label">Java</span><pre><code>Identifier base = Identifier.fromNamespaceAndPath(
         "examplemod", "block/connected_block");
-Identifier connected = Identifier.fromNamespaceAndPath(
-        "examplemod", "block/connected_block_ctm");
-
 TextureMapping textures = new TextureMapping()
         .put(TextureSlot.PARTICLE, base)
         .put(CTMTextureSlots.BASE, base)
-        .put(CTMTextureSlots.OVERLAY_CONNECTED, connected);
+        .put(CTMTextureSlots.STANDARD_NONE, Identifier.fromNamespaceAndPath("examplemod", "block/connected_block_ctm_none"))
+        .put(CTMTextureSlots.STANDARD_CORNERLESS, Identifier.fromNamespaceAndPath("examplemod", "block/connected_block_ctm_cornerless"))
+        .put(CTMTextureSlots.STANDARD_VERTICAL, Identifier.fromNamespaceAndPath("examplemod", "block/connected_block_ctm_vertical"))
+        .put(CTMTextureSlots.STANDARD_HORIZONTAL, Identifier.fromNamespaceAndPath("examplemod", "block/connected_block_ctm_horizontal"))
+        .put(CTMTextureSlots.STANDARD_CORNER, Identifier.fromNamespaceAndPath("examplemod", "block/connected_block_ctm_corner"));
 
 Identifier model = CTMModelTemplates.STANDARD.create(
         block, textures, blockModels.modelOutput);
